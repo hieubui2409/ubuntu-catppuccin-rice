@@ -90,4 +90,38 @@ mkdir -p "$HOME/.config/tmux"
 cp "$REPO_DIR/configs/tmux/tmux.conf" "$HOME/.config/tmux/tmux.conf"
 log "tmux OK"
 
+# 9. Ulauncher — theme sinh từ catppuccin/ulauncher install.py (-f mocha -a mauve -r 14)
+if command -v ulauncher >/dev/null; then
+  mkdir -p "$HOME/.config/ulauncher/user-themes"
+  cp -r "$REPO_DIR/configs/ulauncher/Catppuccin-Mocha-Mauve" "$HOME/.config/ulauncher/user-themes/"
+  UL_CFG="$HOME/.config/ulauncher/settings.json"
+  [ -f "$UL_CFG" ] && python3 - "$UL_CFG" <<'EOF'
+import json, sys
+d = json.load(open(sys.argv[1])); d["theme-name"] = "Catppuccin-Mocha-Mauve"
+json.dump(d, open(sys.argv[1], "w"), indent=4)
+EOF
+  log "Ulauncher OK (khởi động lại ulauncher để nạp)"
+fi
+
+# 10. Flameshot — viền/nút chọn vùng Mauve, bảng màu vẽ Mocha
+FS_CFG="$HOME/.config/flameshot/flameshot.ini"
+if command -v flameshot >/dev/null; then
+  mkdir -p "$(dirname "$FS_CFG")"; [ -f "$FS_CFG" ] || echo "[General]" > "$FS_CFG"
+  python3 - "$FS_CFG" <<'EOF'
+import sys
+p = sys.argv[1]
+want = {
+    "uiColor": "#cba6f7", "contrastUiColor": "#1e1e2e", "drawColor": "#f38ba8",
+    "contrastOpacity": "170",
+    "userColors": "picker, #f38ba8, #fab387, #f9e2af, #a6e3a1, #94e2d5, #89b4fa, #cba6f7, #f5c2e7, #cdd6f4, #1e1e2e",
+}
+lines = open(p).read().splitlines()
+out = [f"{l.split('=', 1)[0]}={want.pop(l.split('=', 1)[0])}" if l.split("=", 1)[0] in want else l for l in lines]
+i = out.index("[General]") + 1
+out[i:i] = [f"{k}={v}" for k, v in want.items()]
+open(p, "w").write("\n".join(out) + "\n")
+EOF
+  log "Flameshot OK"
+fi
+
 log "HOÀN TẤT install-cli-theme — mở terminal mới để thấy thay đổi."

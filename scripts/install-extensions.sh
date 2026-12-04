@@ -14,7 +14,6 @@ UUIDS=(
   "openbar@neuromorph"
   "rounded-window-corners@fxgn"
   "user-theme@gnome-shell-extensions.gcampax.github.com"
-  "hidetopbar@mathieu.bidon.ca"
   "compiz-windows-effect@hermes83.github.com"
   "compiz-alike-magic-lamp-effect@hermes83.github.com"
   "desktop-cube@schneegans.github.com"

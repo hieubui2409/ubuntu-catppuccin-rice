@@ -13,9 +13,8 @@ A complete **Catppuccin Mocha (Mauve accent)** desktop for **Ubuntu 24.04 / GNOM
 | Icons | Tela-circle purple dark | [vinceliuice/Tela-circle-icon-theme] |
 | Cursors | Catppuccin Mocha Mauve | [catppuccin/cursors] |
 | Top panel | **Open Bar** — floating rounded bar, Mocha base, mauve accents, styled menus | [neuromorph/openbar] |
-| Panel auto-hide | **Hide Top Bar** — intellihide (hides when a window touches it), reveal on pressure/overview | [tuxor1337/hidetopbar] |
 | Dock | Dash-to-Dock bottom floating, Mocha background, mauve running dots + blur | built-in ext + Blur My Shell |
-| Blur | **Blur My Shell** — overview + dock blur | [aunetx/blur-my-shell] |
+| Blur | **Blur My Shell** — overview + dock + frosted-glass popups (`preserve-shell-theme` keeps the Mauve toggles) | [aunetx/blur-my-shell] |
 | Window corners | **Rounded Window Corners Reborn** | [fxgn/rounded-window-corners] |
 | Open/Close FX | **Burn-My-Windows** — Aura Glow on both open and close | [Schneegans/Burn-My-Windows] |
 | Wobbly windows | **Compiz windows effect** — same jelly drag as the KDE wobbly windows | [hermes83/compiz-windows-effect] |
@@ -25,7 +24,12 @@ A complete **Catppuccin Mocha (Mauve accent)** desktop for **Ubuntu 24.04 / GNOM
 | Peek desktop | Bottom-right hot corner → show desktop via **Custom Hot Corners Extended** | [G-dH/custom-hot-corners-extended] |
 | Net speed | **com.hieubt.netspeed** — my own GJS port of the Plasma applet. Installed but disabled: it still breaks the panel layout, see `gnome/extensions/` | `gnome/extensions/` |
 | Monitors | **Vitals** in-panel CPU / RAM | pre-installed ext, configured |
+| Panel tidy | **paneltidy** — my own fix: hidden tray buttons no longer leave gaps between Open Bar islands; Custom Hot Corners icon padded to the same island width | `gnome/extensions/` |
 | Clock | `yyyy-mm-dd HH:MM:SS` via my own **clockfmt** extension — GNOME hardcodes `%a %b %e`, so no locale can reorder it | `gnome/extensions/` |
+| Launcher | Ulauncher (Ctrl+Shift+Space) — Catppuccin Mocha Mauve | [catppuccin/ulauncher] |
+| Screenshots | Flameshot (Print) — Mauve selection UI, Mocha draw palette | scripted |
+| Clipboard | Clipboard Indicator on **Super+V** (notification tray moved to Super+M) | configured |
+| Night Light | 19:00 → 06:30 at 3700K | configured |
 | Dropdown terminal | **ddterm** (Yakuake stand-in) — full Mocha palette, 88% opacity | pre-installed ext, configured |
 | Wallpaper | 8 walls from walls-catppuccin-mocha on a native 30-min slideshow | [orangci/walls-catppuccin-mocha] |
 | Fonts | Inter (UI) + CaskaydiaCove Nerd Font (mono) | [rsms/inter] |
@@ -43,8 +47,8 @@ A complete **Catppuccin Mocha (Mauve accent)** desktop for **Ubuntu 24.04 / GNOM
 
 ```
 gnome/       dconf-rice.ini (all GNOME + extension settings), Burn-My-Windows profiles,
-             extensions/clockfmt (ISO clock), extensions/com.hieubt.netspeed (WIP)
-configs/     ghostty, zsh (p10k overrides + CLI colors), bat, btop, fastfetch, tmux, vscode
+             extensions/clockfmt (ISO clock), extensions/paneltidy (island spacing), extensions/com.hieubt.netspeed (WIP)
+configs/     ghostty, zsh (p10k overrides + CLI colors), bat, btop, fastfetch, tmux, vscode, kate, ulauncher
 wallpapers/  8 selected Catppuccin Mocha walls
 scripts/     install-*.sh (user-space), install-system.sh (sudo), rollback.sh, fetch-assets.sh
 logs/        install logs from my machine
@@ -58,7 +62,7 @@ Everything user-side is reversible; system-side goes through backups + `update-a
 # 1. Base themes: GTK, icons, cursors, Inter font, wallpapers, btop/fastfetch
 ./scripts/install-base-themes.sh
 
-# 2. GNOME extensions: Blur My Shell, Burn My Windows, Open Bar, rounded corners, User Themes, Hide Top Bar
+# 2. GNOME extensions: Blur My Shell, Burn My Windows, Open Bar, rounded corners, User Themes
 ./scripts/install-extensions.sh
 
 # 3. Apply everything: dconf, dock, panel, wallpaper slideshow, GTK4 links, Flatpak overrides
@@ -108,9 +112,9 @@ My own scripts and configs: MIT. Third-party themes keep their upstream licenses
 [catppuccin/cursors]: https://github.com/catppuccin/cursors
 [catppuccin/grub]: https://github.com/catppuccin/grub
 [catppuccin/plymouth]: https://github.com/catppuccin/plymouth
+[catppuccin/ulauncher]: https://github.com/catppuccin/ulauncher
 [vinceliuice/Tela-circle-icon-theme]: https://github.com/vinceliuice/Tela-circle-icon-theme
 [neuromorph/openbar]: https://github.com/neuromorph/openbar
-[tuxor1337/hidetopbar]: https://gitlab.gnome.org/tuxor1337/hidetopbar
 [hermes83/compiz-windows-effect]: https://github.com/hermes83/compiz-windows-effect
 [hermes83/compiz-alike-magic-lamp-effect]: https://github.com/hermes83/compiz-alike-magic-lamp-effect
 [Schneegans/Desktop-Cube]: https://github.com/Schneegans/Desktop-Cube
