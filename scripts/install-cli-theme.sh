@@ -79,7 +79,7 @@ if command -v kate >/dev/null; then
   if [ ! -f "$HOME/.config/kdeglobals" ]; then
     { sed '0,/\[General\]/s//[General]\nColorScheme=CatppuccinMochaMauve/' \
         "$REPO_DIR/configs/kate/CatppuccinMochaMauve.colors"
-      printf '\n[Icons]\nTheme=Tela-circle-purple-dark\n'
+      printf '\n[Icons]\nTheme=Papirus-Dark\n'
     } > "$HOME/.config/kdeglobals"
   fi
   log "Kate OK"

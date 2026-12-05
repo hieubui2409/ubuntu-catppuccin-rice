@@ -10,7 +10,7 @@ A complete **Catppuccin Mocha (Mauve accent)** desktop for **Ubuntu 26.04 / GNOM
 |---|---|---|
 | GTK 3/4 + libadwaita | `catppuccin-mocha-mauve-standard` + gtk-4.0 asset links | [catppuccin/gtk] |
 | Shell theme | `catppuccin-mocha-mauve-shell`, generated from the running GNOME's own Yaru dark CSS (Mocha greys, Mauve accent) by `scripts/build-shell-theme.sh` — the archived catppuccin/gtk shell CSS predates the GNOME 47 quick-settings layout | `scripts/` |
-| Icons | Tela-circle purple dark | [vinceliuice/Tela-circle-icon-theme] |
+| Icons | Papirus-Dark, folders Catppuccin Mocha Mauve | [catppuccin/papirus-folders] |
 | Cursors | Catppuccin Mocha Mauve | [catppuccin/cursors] |
 | Top panel | **Open Bar** — floating rounded bar, Mocha base, mauve accents, styled menus | [neuromorph/openbar] |
 | Dock | Dash-to-Dock bottom floating, Mocha background, mauve running dots + blur | built-in ext + Blur My Shell |
@@ -103,7 +103,7 @@ Catppuccin **Mocha**, accent **Mauve** `#cba6f7` — base `#1e1e2e`, surface `#3
 
 - [Catppuccin](https://github.com/catppuccin) — gtk, cursors, grub, plymouth, bat, btop, vscode, browsers
 - [neuromorph/openbar], [aunetx/blur-my-shell], [fxgn/rounded-window-corners], [Schneegans/Burn-My-Windows] — the GNOME shell magic
-- [vinceliuice/Tela-circle-icon-theme] — icons
+- [catppuccin/papirus-folders] — icons (on [PapirusDevelopmentTeam/papirus-icon-theme])
 - [orangci/walls-catppuccin-mocha] — wallpapers
 - [rsms/inter] — the Inter font family
 
@@ -116,7 +116,8 @@ My own scripts and configs: MIT. Third-party themes keep their upstream licenses
 [catppuccin/grub]: https://github.com/catppuccin/grub
 [catppuccin/plymouth]: https://github.com/catppuccin/plymouth
 [catppuccin/ulauncher]: https://github.com/catppuccin/ulauncher
-[vinceliuice/Tela-circle-icon-theme]: https://github.com/vinceliuice/Tela-circle-icon-theme
+[catppuccin/papirus-folders]: https://github.com/catppuccin/papirus-folders
+[PapirusDevelopmentTeam/papirus-icon-theme]: https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
 [neuromorph/openbar]: https://github.com/neuromorph/openbar
 [hermes83/compiz-windows-effect]: https://github.com/hermes83/compiz-windows-effect
 [hermes83/compiz-alike-magic-lamp-effect]: https://github.com/hermes83/compiz-alike-magic-lamp-effect

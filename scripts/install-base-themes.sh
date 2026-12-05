@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # install-base-themes.sh — Cài base themes Catppuccin Mocha Mauve (user-space, không cần sudo)
-# GTK theme, Tela-circle purple icons, Catppuccin cursors, font Inter, wallpapers.
+# GTK theme, Papirus-Dark icons (Catppuccin Mocha Mauve folders), Catppuccin cursors, font Inter, wallpapers.
 set -uo pipefail
 
 WORK="${TMPDIR:-/tmp}/rice-downloads"
@@ -24,15 +24,33 @@ else
   log "GTK theme đã có"
 fi
 
-# 2. Tela-circle icons (purple)
-if [ ! -d "$ICONS/Tela-circle-purple-dark" ]; then
-  log "Cài Tela-circle purple..."
-  rm -rf "$WORK/Tela-circle-icon-theme"
-  git clone --depth 1 https://github.com/vinceliuice/Tela-circle-icon-theme.git "$WORK/Tela-circle-icon-theme" \
-    && "$WORK/Tela-circle-icon-theme/install.sh" -d "$ICONS" purple >/dev/null \
-    && log "Tela-circle OK" || log "Tela-circle LỖI"
+# 2. Icons: Papirus-Dark + thư mục Catppuccin Mocha Mauve (catppuccin/papirus-folders).
+# Bản sao user-local: papirus-folders đổi màu không cần sudo, và apt cập nhật Papirus hệ thống không
+# ghi đè màu thư mục (bản user-local che bản /usr/share/icons cùng tên).
+if [ ! -f "$ICONS/Papirus/48x48/places/folder-cat-mocha-mauve.svg" ]; then
+  log "Cài Papirus-Dark + Catppuccin folders..."
+  if [ ! -d "$ICONS/Papirus" ]; then
+    if [ -d /usr/share/icons/Papirus ] && [ -d /usr/share/icons/Papirus-Dark ]; then
+      cp -a /usr/share/icons/Papirus /usr/share/icons/Papirus-Dark "$ICONS/"
+    else
+      rm -rf "$WORK/papirus-icon-theme"
+      git clone --depth 1 https://github.com/PapirusDevelopmentTeam/papirus-icon-theme.git "$WORK/papirus-icon-theme" \
+        && cp -a "$WORK/papirus-icon-theme/Papirus" "$WORK/papirus-icon-theme/Papirus-Dark" "$ICONS/"
+    fi
+  fi
+  PF=$(command -v papirus-folders || true)
+  if [ -z "$PF" ]; then
+    rm -rf "$WORK/papirus-folders"
+    git clone --depth 1 https://github.com/PapirusDevelopmentTeam/papirus-folders.git "$WORK/papirus-folders" \
+      && PF="$WORK/papirus-folders/papirus-folders"
+  fi
+  rm -rf "$WORK/catppuccin-papirus-folders"
+  git clone --depth 1 https://github.com/catppuccin/papirus-folders.git "$WORK/catppuccin-papirus-folders" \
+    && cp -r "$WORK/catppuccin-papirus-folders/src/"* "$ICONS/Papirus/" \
+    && [ -n "$PF" ] && "$PF" -C cat-mocha-mauve -t Papirus-Dark >/dev/null \
+    && log "Papirus Catppuccin OK" || log "Papirus Catppuccin LỖI"
 else
-  log "Tela-circle đã có"
+  log "Papirus Catppuccin đã có"
 fi
 
 # 3. Catppuccin cursors (mocha mauve)

@@ -96,11 +96,20 @@ mkdir -p "$HOME/.config/gtk-3.0"
 cat > "$HOME/.config/gtk-3.0/settings.ini" <<EOF
 [Settings]
 gtk-theme-name=$THEME
-gtk-icon-theme-name=Tela-circle-purple-dark
+gtk-icon-theme-name=Papirus-Dark
 gtk-cursor-theme-name=catppuccin-mocha-mauve-cursors
 gtk-font-name=Inter 11
 gtk-application-prefer-dark-theme=true
 EOF
 log "GTK3 settings.ini OK"
+
+# 8. Ptyxis (terminal mặc định từ 25.10): bảng màu Catppuccin Mocha có sẵn trong Ptyxis.
+# Profile mang UUID riêng từng máy nên không ghi được vào dconf-rice.ini — áp cho mọi profile đang có.
+if gsettings list-schemas | grep -qx org.gnome.Ptyxis; then
+  for u in $(gsettings get org.gnome.Ptyxis profile-uuids | tr -d "[]',"); do
+    gsettings set "org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$u/" palette 'Catppuccin Mocha'
+  done
+  log "Ptyxis Catppuccin Mocha OK"
+fi
 
 log "HOÀN TẤT — đăng xuất/đăng nhập lại để extensions mới (Open Bar, Blur, Burn, bo góc, User Theme) được nạp."
