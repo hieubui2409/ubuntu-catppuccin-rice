@@ -1,6 +1,6 @@
 # 🌸 Ubuntu Catppuccin Rice — Mocha Mauve
 
-A complete **Catppuccin Mocha (Mauve accent)** desktop for **Ubuntu 24.04 / GNOME 46 (Wayland)** — the GNOME twin of my [kubuntu-catppuccin-rice](https://github.com/hieubui2409/kubuntu-catppuccin-rice) homelab setup. Every surface themed: windows, panel, dock, terminal, editor, browsers, login screen, boot splash and GRUB — without breaking anything, and with a full rollback path.
+A complete **Catppuccin Mocha (Mauve accent)** desktop for **Ubuntu 26.04 / GNOME 50 (Wayland)** (built on 24.04 / GNOME 46, carried across the upgrade) — the GNOME twin of my [kubuntu-catppuccin-rice](https://github.com/hieubui2409/kubuntu-catppuccin-rice) homelab setup. Every surface themed: windows, panel, dock, terminal, editor, browsers, login screen, boot splash and GRUB — without breaking anything, and with a full rollback path.
 
 > Built on an HP ProBook 440 G11 (Intel Meteor Lake iGPU).
 
@@ -9,7 +9,7 @@ A complete **Catppuccin Mocha (Mauve accent)** desktop for **Ubuntu 24.04 / GNOM
 | Surface | What | Source |
 |---|---|---|
 | GTK 3/4 + libadwaita | `catppuccin-mocha-mauve-standard` + gtk-4.0 asset links | [catppuccin/gtk] |
-| Shell theme | Same theme via User Themes extension | [catppuccin/gtk] |
+| Shell theme | `catppuccin-mocha-mauve-shell`, generated from the running GNOME's own Yaru dark CSS (Mocha greys, Mauve accent) by `scripts/build-shell-theme.sh` — the archived catppuccin/gtk shell CSS predates the GNOME 47 quick-settings layout | `scripts/` |
 | Icons | Tela-circle purple dark | [vinceliuice/Tela-circle-icon-theme] |
 | Cursors | Catppuccin Mocha Mauve | [catppuccin/cursors] |
 | Top panel | **Open Bar** — floating rounded bar, Mocha base, mauve accents, styled menus | [neuromorph/openbar] |
@@ -67,6 +67,9 @@ Everything user-side is reversible; system-side goes through backups + `update-a
 
 # 3. Apply everything: dconf, dock, panel, wallpaper slideshow, GTK4 links, Flatpak overrides
 ./scripts/apply-gnome-settings.sh
+
+# 3b. Shell theme for the running GNOME (rerun after every GNOME upgrade)
+./scripts/build-shell-theme.sh
 
 # 4. Terminal & CLI stack
 ./scripts/install-cli-theme.sh

@@ -70,8 +70,17 @@ if [ -f "$BGIMG" ] && [ -f "$SRC_GRES" ]; then
   done < <(gresource list "$SRC_GRES")
   # thêm ảnh nền + override CSS cho màn hình login/lock
   cp "$BGIMG" "$GDIR$PREFIX/rice-background.jpg"
-  for css in "$GDIR$PREFIX/gnome-shell.css" "$GDIR$PREFIX/gnome-shell-dark.css" "$GDIR$PREFIX/gnome-shell-light.css"; do
-    [ -f "$css" ] || continue
+  # Chọn CSS theo NỘI DUNG (có khai báo #lockDialogGroup), không theo tên file: GNOME 46 để
+  # gnome-shell{,-dark,-light}.css ở gốc prefix, GNOME 50 chuyển sang gdm.css + Yaru/gnome-shell*.css.
+  # Danh sách tên cứng cũ trên GNOME 50 khớp 0 file mà vẫn báo OK (đo 2026-12-05).
+  mapfile -t CSS_FILES < <(grep -rl --include='*.css' '#lockDialogGroup' "$GDIR")
+  if [ "${#CSS_FILES[@]}" -eq 0 ]; then
+    log "GDM: không CSS nào khai báo #lockDialogGroup — bỏ qua"; FAIL=1
+  fi
+  for css in "${CSS_FILES[@]}"; do
+    # GNOME ≥ 47: Yaru tô focus/ô nhập/nút theo -st-accent-color = màu nhấn của user gdm (mặc định
+    # orange), lệch với mauve. Thay biến bằng màu Catppuccin cố định ngay trong CSS build ra.
+    sed -i -e 's/-st-accent-fg-color/#1e1e2e/g' -e 's/-st-accent-color/#cba6f7/g' "$css"
     cat >> "$css" <<'EOF'
 
 /* ubuntu-catppuccin-rice: nền GDM */

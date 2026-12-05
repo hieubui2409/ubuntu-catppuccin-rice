@@ -1,0 +1,13 @@
+{
+  "uuid": "paneltidy@hieubui2409.github.io",
+  "name": "Panel Tidy",
+  "description": "Drops the padding Open Bar leaves around hidden panel buttons, so islands stay evenly spaced.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "url": "https://github.com/hieubui2409/ubuntu-catppuccin-rice"
+}

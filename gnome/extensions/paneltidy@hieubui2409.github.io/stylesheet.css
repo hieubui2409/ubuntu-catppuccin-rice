@@ -1,0 +1,5 @@
+/* Container của nút đang ẩn: bỏ padding Open Bar (#panel.openbar .button-container) */
+#panel .button-container.paneltidy-empty {
+  padding: 0 !important;
+  margin: 0 !important;
+}
